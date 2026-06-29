@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VillaNova — Programmation culturelle</title>
+    <!-- Préchargement DNS pour les polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Éco-conception : seulement les graisses utilisées (600,700) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Préchargement du CSS pour éviter le blocage du rendu -->
+    <link rel="preload" href="css/style.css" as="style" onload="this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="css/style.css"></noscript>
+    <!-- Favicon pour éviter la requête 404 automatique -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>">
+    <!-- Meta description pour le SEO -->
+    <meta name="description" content="Affichage d'evenements en cours ou futurs à Villa Nova">
+  </head>
+  <body class="app">
+ 
+    <!-- WCAG AA : lien d'évitement -->
+   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+ 
+   <!-- WCAG AA : région live pour annonces dynamiques -->
+   <div id="live-region" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+
+
+   <div id="navbar-container"></div>
+ 
+    <div class="hero" id="hero">
+      <h1>Bienvenue sur le site de Villa Nova !</h1>
+     <div class="hero__meteo" id="hero-meteo">
+    <span class="hero__meteo-loading"> Chargement de la météo…</span>
+  </div>
+    </div>
+ 
+    <main class="main" id="main-content">
+      <h2 class="section-titre">Liste des évènements</h2>
+      <div id="filtres" class="filtres"></div>
+      <section id="events" class="events" aria-live="polite" aria-label="Liste des événements">
+      </section>
+ 
+    </main>
+ 
+    <footer class="footer">
+      <p>© 2026 — Programmation culturelle de Villa Nova</p>
+    </footer>
+ 
+<script src="js/script.js"></script>
+    <script src="js/meteo.js"></script>
+    <script src="js/buttonmenu.js"></script>
+     
+    
+  </body>
+</html>

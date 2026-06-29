@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Précision la date, le lieu et la description de l'événement.">
+    <title>Détail événement — VillaNova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body class="app">
+
+   <!-- WCAG AA : lien d'évitement -->
+   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+   <!-- WCAG AA : région live pour annonces dynamiques -->
+   <div id="live-region" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+   <div id="navbar-container"></div>
+
+    <div class="hero" id="hero">
+      <h1>Détail de l'événement</h1>
+    </div>
+
+    <main class="main main--centered" id="main-content">
+  <button class="btn" onclick="history.back()" aria-label="Retour à la liste des événements">← Retour</button>
+  <div id="detail" class="card detail"></div>
+  </main>
+
+   
+    <footer class="footer">
+        <p>© 2026 — Programmation culturelle de Villa Nova</p>
+    </footer>
+
+    <script src="js/detail.js"></script>
+    <script src="js/buttonmenu.js"></script>
+  </body>
+</html>

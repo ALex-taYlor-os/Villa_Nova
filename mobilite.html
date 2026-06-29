@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobilité — VillaNova</title>
+    <!-- Préchargement DNS pour les polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Éco-conception : seulement les graisses utilisées (600,700) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Préchargement du CSS pour éviter le blocage du rendu -->
+    <link rel="preload" href="css/style.css" as="style" onload="this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="css/style.css"></noscript>
+    <!-- Favicon pour éviter la requête 404 automatique -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚊</text></svg>">
+    <!-- Meta description pour le SEO -->
+    <meta name="description" content="Tous les moyens de transport à Villa Nova : vélo, tram, métro, bus et infos trafic en direct.">
+  </head>
+  <body class="app">
+
+    <!-- WCAG AA : lien d'évitement -->
+   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+   <!-- WCAG AA : région live pour annonces dynamiques -->
+   <div id="live-region" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+   <div id="navbar-container"></div>
+
+    <div class="hero" id="hero">
+      <h1>Se déplacer à Villa Nova</h1>
+      <p class="hero__desc">Du vélo en libre-service aux rames qui longent le port, voici tout ce qu'il faut savoir pour rejoindre n'importe quel quartier de la ville — et le trafic en direct avant de partir.</p>
+    </div>
+
+
+
+    <main class="main main--centered" id="main-content">
+
+
+ <!-- Mon iframe -->
+        <section class="section-page" id="trafic" aria-labelledby="trafic-titre">
+        <h2 class="section-page__titre" id="trafic-titre">Le trafic en direct</h2>
+        <p class="section-page__texte">
+          Avant de partir, un coup d'œil sur les perturbations en cours peut éviter bien des détours. Le widget ci-dessous affiche les informations trafic en temps réel.
+        </p>
+        <div class="rtm-trafic-widget trafic-widget">
+          <iframe
+            src="https://www.rtm.fr/infos-trafic"
+            title="Infos trafic RTM"
+            width="100%"
+            height="600"
+            style="border:0; border-radius:8px;"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+
+
+
+      <section class="section-page" id="velo" aria-labelledby="velo-titre">
+        <h2 class="section-page__titre" id="velo-titre">Le vélo, la ville à hauteur de guidon</h2>
+        <p class="section-page__texte">
+          Vélo'Nova, le service de vélos en libre-service de la ville, compte aujourd'hui 65 stations réparties dans les cinq quartiers, du Vieux Bassin jusqu'aux Quais Neufs. Depuis l'an dernier, la moitié de la flotte est passée à l'assistance électrique, bien pratique pour grimper sans effort jusqu'aux Collines Vertes. Le déverrouillage se fait directement depuis l'application mobile, sans abonnement minimum requis pour un premier essai.
+        </p>
+        <p class="section-page__texte">
+          Côté infrastructures, la Coulée Verte est l'itinéraire phare : une piste cyclable continue et séparée de la circulation qui longe le littoral, du quai du Vieux Bassin jusqu'aux jardins en terrasses des Collines Vertes. En centre-ville, la Place Centrale et ses abords disposent de voies protégées, et le quartier des Tanneurs a généralisé les double-sens cyclables dans ses ruelles à sens unique.
+        </p>
+        <ul class="section-page__liste">
+          <li><strong>Tarifs :</strong> à la course, au ticket journée, ou en abonnement mensuel et annuel avec les 30 premières minutes offertes à chaque trajet.</li>
+          <li><strong>Stationnement :</strong> arceaux sécurisés à chaque arrêt de tram et de métro pour faciliter les trajets combinés.</li>
+          <li><strong>Vélos cargo :</strong> quelques modèles disponibles aux stations de la Place Centrale et des Quais Neufs, sur réservation.</li>
+        </ul>
+        <div class="callout">
+          <p class="callout__titre">Bon à savoir</p>
+          <p>Un atelier d'auto-réparation gratuit est installé aux Tanneurs, ouvert le premier samedi du mois en même temps que les portes ouvertes des ateliers d'artistes du quartier.</p>
+        </div>
+      </section>
+
+      <section class="section-page" id="tram" aria-labelledby="tram-titre">
+        <h2 class="section-page__titre" id="tram-titre">Le tramway, l'épine dorsale de la ville</h2>
+        <p class="section-page__texte">
+          Deux lignes structurent le réseau de tramway. La ligne T1, dite « Littoral », relie le Vieux Bassin aux Tanneurs en longeant le port, avant de remonter vers la Place Centrale. La ligne T2, dite « Campus », part de la Place Centrale et rejoint les Quais Neufs, desservant le campus universitaire et la médiathèque jusqu'en soirée.
+        </p>
+        <p class="section-page__texte">
+          Les rames circulent toutes les 6 à 8 minutes en heure de pointe, et toutes les 12 minutes en journée. Elles sont intégralement à plancher bas, accessibles aux personnes à mobilité réduite, aux poussettes et aux vélos non pliants en dehors des heures de pointe.
+        </p>
+        <ul class="section-page__liste">
+          <li><strong>T1 — Littoral :</strong> Vieux Bassin ↔ Criée ↔ Tanneurs ↔ Place Centrale.</li>
+          <li><strong>T2 — Campus :</strong> Place Centrale ↔ Kiosque ↔ Quais Neufs ↔ Campus.</li>
+          <li><strong>Amplitude :</strong> de 5h du matin à 1h du matin, service renforcé les soirs de concert au kiosque à musique.</li>
+        </ul>
+      </section>
+
+      <section class="section-page" id="metro" aria-labelledby="metro-titre">
+        <h2 class="section-page__titre" id="metro-titre">Le métro, traverser la colline en quelques minutes</h2>
+        <p class="section-page__texte">
+          Pour franchir rapidement le relief des Collines Vertes, deux lignes de métro circulent en souterrain. La ligne A traverse la ville d'est en ouest, du Vieux Bassin à la Place Centrale, avant de rejoindre les Quais Neufs. La ligne B grimpe directement des Tanneurs jusqu'au pied du Belvédère du Calvaire, évitant aux habitants des hauteurs un long détour à pied.
+        </p>
+        <p class="section-page__texte">
+          Les rames passent toutes les 4 minutes en heure de pointe et toutes les 10 minutes en soirée, de 5h à 1h du matin en semaine et jusqu'à 2h le week-end. Les stations de la ligne B, creusées plus profondément dans la colline, sont toutes équipées d'ascenseurs.
+        </p>
+        <ul class="section-page__liste">
+          <li><strong>Ligne A :</strong> Vieux Bassin ↔ Criée ↔ Place Centrale ↔ Quais Neufs.</li>
+          <li><strong>Ligne B :</strong> Tanneurs ↔ Place Centrale ↔ Jardin Botanique ↔ Belvédère.</li>
+          <li><strong>Correspondance :</strong> les deux lignes se croisent à la station Place Centrale, sous le kiosque à musique.</li>
+        </ul>
+      </section>
+
+      <section class="section-page" id="bus" aria-labelledby="bus-titre">
+        <h2 class="section-page__titre" id="bus-titre">Le bus, pour desservir tous les quartiers</h2>
+        <p class="section-page__texte">
+          Le réseau de bus complète le tram et le métro avec une quinzaine de lignes qui irriguent les rues que les rails ne peuvent pas atteindre, notamment les ruelles étroites du Vieux Bassin et les voies en pente des Collines Vertes. Plusieurs lignes scolaires renforcent la desserte du campus aux heures d'entrée et de sortie des cours.
+        </p>
+        <p class="section-page__texte">
+          Dans les Collines Vertes, où les rues sont parfois trop étroites pour de grands véhicules, un service de minibus à la demande complète le réseau classique : il suffit de réserver son trajet depuis l'application pour qu'un minibus vienne chercher les passagers à l'arrêt le plus proche. La nuit, la ligne Noctambule relie le Vieux Bassin aux Quais Neufs toutes les 30 minutes jusqu'à 3h du matin, les vendredis et samedis.
+        </p>
+        <div class="callout">
+          <p class="callout__titre">Pass Mobilité</p>
+          <p>Un même abonnement mensuel donne accès au bus, au tram, au métro et à Vélo'Nova, avec une réduction pour les étudiants du campus des Quais Neufs.</p>
+        </div>
+      </section>
+
+    
+
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 — Programmation culturelle de Villa Nova</p>
+    </footer>
+
+<script src="js/meteo.js"></script>
+    <script src="js/buttonmenu.js"></script>
+
+
+  </body>
+</html>
