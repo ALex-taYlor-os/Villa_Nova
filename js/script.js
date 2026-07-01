@@ -1,60 +1,57 @@
-const container = document.getElementById("events");
 const API_URL = "https://api.openagenda.com/v2/agendas/9039674/events?key=f3f7299a2ce94c248ad317a5b196e24d";
-
-//  cache 5 min pour éviter les requêtes répétées
-const CACHE_KEY = "villenova_events";
-const CACHE_TTL = 5 * 60 * 1000;
 
 let allEvents = [];
 
-async function fetchEvents() {
+async function recupererDonnees() {
   try {
-    // Vérifier le cache sessionStorage avant tout appel réseau
-    const cached = sessionStorage.getItem(CACHE_KEY);
-    if (cached) {
-      const { data, timestamp } = JSON.parse(cached);
-      if (Date.now() - timestamp < CACHE_TTL) {
-        allEvents = data;
-        renderFilters(getKeywords(allEvents));
-        displayEvents(allEvents);
-        return; // zéro requête réseau
-      }
+    const reponse = await fetch(API_URL);
+    if (!reponse.ok) {
+      throw new Error('Erreur réseau.');
     }
-
-    const res = await fetch(API_URL);
-    if (!res.ok) throw new Error(`Erreur HTTP : ${res.status}`);
-    const data = await res.json();
-
-    // Stocker en cache
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify({
-      data: data.events,
-      timestamp: Date.now()
-    }));
-
-    allEvents = data.events;
-    renderFilters(getKeywords(allEvents));
-    displayEvents(allEvents);
-
-  } catch (err) {
-    console.error("Erreur chargement événements :", err);
-    // Bouton retry pour éviter un rechargement complet de page
-    container.innerHTML = `
-      <div style="grid-column:1/-1;text-align:center;padding:2rem">
-        <p style="color:#666;margin-bottom:1rem">Impossible de charger les événements.</p>
-        <button class="btn" onclick="fetchEvents()">Réessayer</button>
-      </div>`;
+    const donneesJSON = await reponse.json();
+    return donneesJSON;
+  } catch (erreur) {
+    console.error('Erreur:', erreur);
   }
 }
 
-function getKeywords(events) {
-  const keywords = new Set();
-  keywords.add("Tous");
-  events.forEach(event => {
-    const words = event.keywords?.fr || [];
-    words.forEach(word => keywords.add(word));
+
+
+function ajoutMotFiltre(donnees) {
+  const motCles = new Set();
+  motCles.add("Tous");
+  donnees.events.forEach(event => {
+    event.keywords && event.keywords.fr ? event.keywords.fr.forEach(mot => motCles.add(mot)) : null;
   });
-  return [...keywords];
+  return motCles;
 }
+
+
+
+function afficherListeEvenements(events) {
+  const conteneur = document.getElementById("conteneur");
+  conteneur.innerHTML = "";
+  if (events.length === 0) {
+    conteneur.innerHTML = '<p>Aucun événement pour cette catégorie.</p>';
+    return;
+  }
+  const fragment = document.createDocumentFragment();
+  events.forEach(evenement => {
+    const carte = document.createElement("div");
+    carte.classList.add("carte");
+    carte.innerHTML = `
+      <img >
+      <h3>${evenement.title?.fr ?? evenement.description?.fr ?? "Sans titre"}</h3>
+      <p>${evenement.dateRange?.fr ?? ""}</p>
+      <p></p>
+
+    `;
+    fragment.appendChild(carte);
+  });
+
+  conteneur.appendChild(fragment);
+}
+
 
 function renderFilters(keywords) {
   const filterContainer = document.getElementById("filtres");
@@ -82,73 +79,31 @@ function renderFilters(keywords) {
             return words.some(w => w.toLowerCase() === word.toLowerCase());
           });
 
-      displayEvents(filtered);
+      afficherListeEvenements(filtered);
     });
 
     filterContainer.appendChild(btn);
   });
 }
 
-function displayEvents(events) {
-  container.innerHTML = "";
-
-  if (events.length === 0) {
-    container.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#666">Aucun événement pour cette catégorie.</p>';
-    return;
-  }
-
-  // Éco-conception : fragment = un seul reflow DOM au lieu de N
-  const fragment = document.createDocumentFragment();
-
-  events.forEach((event, index) => {
-    const card = document.createElement("article");
-    card.classList.add("card");
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("aria-label", `${event.title.fr} — ${event.dateRange?.fr || ""}`);
-
-    const imageUrl  = event.image ? event.image.base + event.image.filename : null;
 
 
-    // Thumbnail pour mobile 
-    const thumbInfo = event.image?.variants?.find(v => v.type === "thumbnail");
-    const mobileUrl = thumbInfo ? event.image.base + thumbInfo.filename : imageUrl;
 
-    card.innerHTML = `
-      ${imageUrl ? `
-        <picture>
-          <source media="(max-width: 640px)" srcset="${mobileUrl}">
-          <img
-            class="card__image"
-            src="${imageUrl}"
-            alt="${event.title.fr}"
-            width="700"
-            height="180"
-            loading="${index < 2 ? "eager" : "lazy"}"
-          >
-        </picture>` : ""}
-      <div class="card__body">
-        <h2 class="card__title">${event.title.fr}</h2>
-        <p class="card__date">${event.dateRange?.fr || ""}</p>
-        <p class="card__location">${event.location?.name || "Lieu inconnu"}</p>
-      </div>
-    `;
 
-    card.addEventListener("click", () => {
-      window.location.href = `event_description.html?id=${event.uid}`;
-    });
+async function afficherEvenements() {
+  const donnees = await recupererDonnees();
+  if (!donnees) return;
 
-    // keydown remplace keypress (déprécié)
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        card.click();
-      }
-    });
+  allEvents = donnees.events;
 
-    fragment.appendChild(card);
-  });
+  const motCles = ajoutMotFiltre(donnees);
+  renderFilters(motCles);
 
-  container.appendChild(fragment);
+  afficherListeEvenements(allEvents);
 }
 
-fetchEvents();
+
+
+
+
+afficherEvenements();

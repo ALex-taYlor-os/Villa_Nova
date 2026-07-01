@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
     <link rel="preload" href="css/style.css" as="style" onload="this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="css/style.css"></noscript>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✉️</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>">
     <meta name="description" content="Contactez l'équipe support de Villa Nova — signalez un problème ou posez une question.">
   </head>
   <body class="app">
@@ -36,19 +36,19 @@
         </p>
         <div class="contact-cards">
           <div class="contact-card">
-            <span class="contact-card__icon" aria-hidden="true">📧</span>
+            <span class="contact-card__icon" aria-hidden="true"></span>
             <span class="contact-card__label">E-mail</span>
             <span class="contact-card__value">
               <a href="mailto:contact@villanova.fr">contact@villanova.fr</a>
             </span>
           </div>
           <div class="contact-card">
-            <span class="contact-card__icon" aria-hidden="true">📞</span>
+            <span class="contact-card__icon" aria-hidden="true"></span>
             <span class="contact-card__label">Téléphone</span>
             <span class="contact-card__value">04 00 00 00 00<br>Lun–Ven, 9h–17h</span>
           </div>
           <div class="contact-card">
-            <span class="contact-card__icon" aria-hidden="true">📍</span>
+            <span class="contact-card__icon" aria-hidden="true"></span>
             <span class="contact-card__label">Adresse</span>
             <span class="contact-card__value">Place Centrale, 1<br>Villa Nova</span>
           </div>
@@ -145,11 +145,11 @@
           </div>
 
           <div class="form-feedback form-feedback--success" id="feedback-success" role="alert" aria-live="assertive">
-            <span aria-hidden="true">✅</span>
+            <span aria-hidden="true"></span>
             Message envoyé ! Nous vous répondrons dans les 48 heures.
           </div>
           <div class="form-feedback form-feedback--error" id="feedback-error" role="alert" aria-live="assertive">
-            <span aria-hidden="true">⚠️</span>
+            <span aria-hidden="true"></span>
             <span id="feedback-error-text">Veuillez remplir correctement tous les champs obligatoires.</span>
           </div>
 
@@ -167,9 +167,10 @@
       <p>© 2026 — Programmation culturelle de Villa Nova</p>
     </footer>
 
-    <script src="js/buttonmenu.js"></script>
+    <script src="js/buttonmenu.js" async></script>
 
-    <script>
+    <script async >
+
       /* ── Champ URL conditionnel ──────────────────────────────────── */
       const sujetSelect = document.getElementById('sujet');
       const groupUrl    = document.getElementById('group-url');

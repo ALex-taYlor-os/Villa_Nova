@@ -1,4 +1,72 @@
 @charset "UTF-8";
+/* ---- Conteneur de carrousel unique (mobile first), réutilisé pour les
+   événements (.carte) et les quartiers (.quartier-card) ---- */
+.cartes-scroll {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 88vw;
+  gap: 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 1.25rem 1.5rem;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 1.25rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cartes-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.cartes-scroll::-webkit-scrollbar-track {
+  background: rgb(255, 232.1333333333, 196.2);
+  border-radius: 999px;
+}
+
+.cartes-scroll::-webkit-scrollbar-thumb {
+  background: #BA7517;
+  border-radius: 999px;
+}
+
+.carte {
+  scroll-snap-align: start;
+  background: white;
+  border: 1px solid rgb(255, 232.1333333333, 196.2);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.carte h3,
+.carte p {
+  margin: 0;
+}
+
+/* Tablette : cartes plus larges, davantage d'air */
+@media (min-width: 640px) {
+  .cartes-scroll {
+    grid-auto-columns: 480px;
+    gap: 1.25rem;
+    padding: 0.5rem 1.5rem 1.75rem;
+    scroll-padding-left: 1.5rem;
+  }
+}
+/* Desktop : confort de lecture maximal */
+@media (min-width: 1024px) {
+  .cartes-scroll {
+    grid-auto-columns: 560px;
+    gap: 1.5rem;
+    padding: 0.5rem 2rem 2rem;
+    scroll-padding-left: 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cartes-scroll {
+    scroll-behavior: auto;
+  }
+}
 .skip-link {
   position: absolute;
   top: -100%;
@@ -35,6 +103,14 @@
   border: 0;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+}
+
 body {
   font-family: "Lora", serif;
   background: #FAEEDA;
@@ -42,15 +118,47 @@ body {
   margin: 0;
   padding-top: 3.5rem;
   min-height: 100vh;
+  max-width: 100vw;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
 }
 
-h1, h2 {
-  margin: 0;
+h1, h2, h3 {
+  margin: 0 0 1rem;
   font-family: "Inter", sans-serif;
+  font-weight: 700;
+  color: #412402;
 }
 
+h1 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  font-family: "Lora", serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1C2B2B;
+}
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: 3.25rem;
+  }
+}
 .btn {
   display: inline-block;
   margin-bottom: 1rem;
@@ -258,20 +366,13 @@ h1, h2 {
   padding: 4.5rem 2rem 3.5rem;
 }
 
-.hero h1,
-.hero__title {
-  font-size: 3.25rem;
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+.hero h1 {
   margin-bottom: 1.25rem;
   color: #FAEEDA;
-  font-family: "Inter", sans-serif;
   text-shadow: 0 2px 24px rgba(65, 36, 2, 0.45);
 }
 
-.hero__desc {
-  font-size: 1.1rem;
+.hero p {
   max-width: 700px;
   margin: 0 auto;
   color: #FAC775;
@@ -406,10 +507,6 @@ h1, h2 {
   .hero {
     padding: 3rem 1.25rem 2.5rem;
   }
-  .hero h1,
-  .hero__title {
-    font-size: 2.1rem;
-  }
   .hero__meteo {
     padding: 1.25rem 1.5rem;
   }
@@ -530,9 +627,6 @@ h1, h2 {
 
 .card__title {
   color: #854F0B;
-  font-size: 1rem;
-  font-family: "Inter", sans-serif;
-  font-weight: 600;
 }
 
 .card__date {
@@ -562,8 +656,6 @@ h1, h2 {
 
 .detail__title {
   color: #854F0B;
-  font-size: 1.6rem;
-  font-family: "Inter", sans-serif;
   margin-bottom: 0.5rem;
 }
 
@@ -606,17 +698,11 @@ h1, h2 {
   scroll-margin-top: 3.5rem;
 }
 
-.section-page__titre {
-  font-size: 1.5rem;
-  font-family: "Inter", sans-serif;
-  color: #412402;
+.section-page h2 {
   margin-bottom: 1rem;
 }
 
-.section-page__texte {
-  font-size: 1rem;
-  line-height: 1.75;
-  color: #1C2B2B;
+.section-page p {
   max-width: 700px;
 }
 
@@ -655,34 +741,7 @@ h1, h2 {
   color: rgba(255, 255, 255, 0.7);
 }
 
-/* ---- Page Nos quartiers : liste à scroll horizontal (mobile first) ---- */
-.quartiers {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 88vw;
-  gap: 1rem;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 0.5rem 1.25rem 1.5rem;
-  scroll-snap-type: x mandatory;
-  scroll-padding-left: 1.25rem;
-  -webkit-overflow-scrolling: touch;
-}
-
-.quartiers::-webkit-scrollbar {
-  height: 10px;
-}
-
-.quartiers::-webkit-scrollbar-track {
-  background: rgb(255, 232.1333333333, 196.2);
-  border-radius: 999px;
-}
-
-.quartiers::-webkit-scrollbar-thumb {
-  background: #BA7517;
-  border-radius: 999px;
-}
-
+/* ---- Page Nos quartiers : carte avec image (utilise le conteneur .cartes-scroll défini en haut du fichier) ---- */
 .quartier-card {
   scroll-snap-align: start;
   background: white;
@@ -690,16 +749,15 @@ h1, h2 {
   border-radius: 14px;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 38% 1fr;
+  grid-template-rows: 200px 1fr;
 }
 
 .quartier-card__image {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 200px;
   -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 
 .quartier-card__body {
@@ -717,19 +775,6 @@ h1, h2 {
   color: #BA7517;
 }
 
-.quartier-card__titre {
-  font-family: "Inter", sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #412402;
-}
-
-.quartier-card__texte {
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: #1C2B2B;
-}
-
 .quartier-card__points {
   margin: 0.25rem 0 0;
   padding-left: 1.1rem;
@@ -744,54 +789,26 @@ h1, h2 {
   color: #BA7517;
 }
 
-/* Tablette : cartes plus larges, davantage d'air */
+/* Tablette / desktop : ajuster uniquement la mise en page interne de la carte */
 @media (min-width: 640px) {
-  .quartiers {
-    grid-auto-columns: 480px;
-    gap: 1.25rem;
-    padding: 0.5rem 1.5rem 1.75rem;
-    scroll-padding-left: 1.5rem;
-  }
   .quartier-card {
-    grid-template-columns: 200px 1fr;
+    grid-template-rows: 220px 1fr;
   }
   .quartier-card__body {
     padding: 1.1rem 1.25rem;
-  }
-  .quartier-card__texte {
-    font-size: 0.88rem;
   }
   .quartier-card__points {
     font-size: 0.82rem;
   }
 }
-/* Desktop : confort de lecture maximal */
 @media (min-width: 1024px) {
-  .quartiers {
-    grid-auto-columns: 560px;
-    gap: 1.5rem;
-    padding: 0.5rem 2rem 2rem;
-    scroll-padding-left: 2rem;
-  }
   .quartier-card {
-    grid-template-columns: 230px 1fr;
+    grid-template-rows: 240px 1fr;
   }
   .quartier-card__body {
     padding: 1.25rem 1.5rem;
   }
-  .quartier-card__titre {
-    font-size: 1.25rem;
-  }
-  .quartier-card__texte {
-    font-size: 0.9rem;
-  }
 }
-@media (prefers-reduced-motion: reduce) {
-  .quartiers {
-    scroll-behavior: auto;
-  }
-}
-/* ---- Page Mobilité : sommaire ancré, texte courant, encadrés et widget trafic ---- */
 .sommaire {
   padding: 0 2rem 0.5rem;
 }
@@ -839,19 +856,17 @@ h1, h2 {
   max-width: 700px;
 }
 
-.callout__titre {
-  font-family: "Inter", sans-serif;
-  font-size: 0.95rem;
+.callout p:first-child {
   font-weight: 700;
-  color: #412402;
   margin: 0 0 0.5rem;
 }
 
 .callout p {
+  margin: 0 0 0.5rem;
+}
+
+.callout p:last-child {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.65;
-  color: #1C2B2B;
 }
 
 .callout ul {
@@ -890,262 +905,6 @@ h1, h2 {
     height: clamp(420px, 70vh, 700px);
   }
 }
-/*-----page contact ---*/
-.contact-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1rem;
-  margin-top: 1.25rem;
-  max-width: 700px;
-}
-
-.contact-card {
-  background: #fff;
-  border-radius: 10px;
-  padding: 1.1rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.contact-card__icon {
-  font-size: 1.4rem;
-  line-height: 1;
-}
-
-.contact-card__label {
-  font-family: "Inter", sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #412402;
-}
-
-.contact-card__value {
-  font-size: 0.88rem;
-  color: #1C2B2B;
-  line-height: 1.5;
-}
-
-.contact-card__value a {
-  color: #854F0B;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.contact-card__value a:hover {
-  color: #412402;
-}
-
-/* Formulaire */
-.form-contact {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-top: 1.5rem;
-  max-width: 700px;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-@media (max-width: 540px) {
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-}
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.form-group label {
-  font-family: "Inter", sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #412402;
-  letter-spacing: 0.01em;
-}
-
-.form-group label .required {
-  color: #b94040;
-  margin-left: 2px;
-}
-
-.form-group .hint {
-  font-size: 0.8rem;
-  color: #BA7517;
-  margin-top: -0.1rem;
-}
-
-/* Champs — reprend la palette chaude du site */
-.form-control {
-  width: 100%;
-  padding: 0.6rem 0.85rem;
-  border-radius: 8px;
-  background: #FAEEDA;
-  color: #1C2B2B;
-  font-family: "Lora", serif;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  transition: border-color 0.18s, box-shadow 0.18s;
-  -moz-appearance: none;
-       appearance: none;
-  -webkit-appearance: none;
-}
-
-.form-control:focus {
-  outline: none;
-  border-color: #BA7517;
-  box-shadow: 0 0 0 3px rgba(186, 117, 23, 0.18);
-  background: #fff;
-}
-
-.form-control::-moz-placeholder {
-  color: #b8a48c;
-}
-
-.form-control::placeholder {
-  color: #b8a48c;
-}
-
-textarea.form-control {
-  resize: vertical;
-  min-height: 130px;
-}
-
-select.form-control {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23854F0B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-color: #FAEEDA;
-  padding-right: 2.2rem;
-  cursor: pointer;
-}
-
-/* Compteur de caractères */
-.char-counter {
-  text-align: right;
-  font-size: 0.78rem;
-  color: #BA7517;
-  transition: color 0.15s;
-}
-
-.char-counter.near-limit {
-  color: #d97706;
-}
-
-.char-counter.over-limit {
-  color: #b94040;
-  font-weight: 700;
-}
-
-/* Checkbox RGPD */
-.form-check {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-}
-
-.form-check input[type=checkbox] {
-  width: 17px;
-  height: 17px;
-  min-width: 17px;
-  margin-top: 2px;
-  accent-color: #854F0B;
-  cursor: pointer;
-}
-
-.form-check label {
-  font-size: 0.88rem;
-  color: #1C2B2B;
-  cursor: pointer;
-  line-height: 1.55;
-}
-
-.form-check label a {
-  color: #854F0B;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-/* Bouton d'envoi — cohérent avec .btn du site */
-.btn-submit {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.75rem;
-  background: #854F0B;
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 0.95rem;
-  font-family: "Lora", serif;
-  font-weight: 500;
-  transition: opacity 0.15s, transform 0.1s;
-}
-
-.btn-submit:hover {
-  opacity: 0.9;
-}
-
-.btn-submit:active {
-  transform: scale(0.98);
-}
-
-.btn-submit:focus-visible {
-  outline: 3px solid #EF9F27;
-  outline-offset: 3px;
-  border-radius: 8px;
-}
-
-.btn-submit:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Messages de retour */
-.form-feedback {
-  display: none;
-  padding: 0.9rem 1.1rem;
-  border-radius: 10px;
-  font-size: 0.92rem;
-  font-family: "Lora", serif;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.form-feedback--success {
-  background: #eef7ee;
-  color: #2e7d55;
-  border: 1px solid #b3dfca;
-}
-
-.form-feedback--error {
-  background: #fdf2f2;
-  color: #b94040;
-  border: 1px solid #f0b8b8;
-}
-
-.form-feedback.visible {
-  display: flex;
-}
-
-/* Champ URL conditionnel */
-#group-url {
-  display: none;
-}
-
-#group-url.visible {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;
@@ -1270,7 +1029,7 @@ Mobile first : base = mobile, min-width = tablette / desktop
   line-height: 1.5;
   transition: border-color 0.18s, box-shadow 0.18s;
   -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   -webkit-appearance: none;
   box-sizing: border-box;
 }

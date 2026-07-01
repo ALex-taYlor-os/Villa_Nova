@@ -19,10 +19,8 @@
   </head>
   <body class="app">
  
-    <!-- WCAG AA : lien d'évitement -->
    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
  
-   <!-- WCAG AA : région live pour annonces dynamiques -->
    <div id="live-region" aria-live="polite" aria-atomic="true" class="sr-only"></div>
 
 
@@ -39,7 +37,11 @@
     <main class="main" id="main-content">
       <h2 class="section-titre">Liste des évènements</h2>
       <div id="filtres" class="filtres"></div>
-      <section id="events" class="events" aria-live="polite" aria-label="Liste des événements">
+      
+      <section id="events" class="ListeEvenements" aria-live="polite" aria-label="Liste des événements">
+      
+      
+      
       </section>
  
     </main>
@@ -48,7 +50,7 @@
       <p>© 2026 — Programmation culturelle de Villa Nova</p>
     </footer>
  
-<script src="js/script.js"></script>
+<script src="js/displayEvents.js" ></script>
     <script src="js/meteo.js"></script>
     <script src="js/buttonmenu.js"></script>
      
