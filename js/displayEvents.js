@@ -8,7 +8,6 @@ let allEvents = [];
 
 async function fetchEvents() {
   try {
-    // Vérifier le cache sessionStorage avant tout appel réseau
     const cached = sessionStorage.getItem(CACHE_KEY);
     if (cached) {
       const { data, timestamp } = JSON.parse(cached);
@@ -16,15 +15,15 @@ async function fetchEvents() {
         allEvents = data;
         renderFilters(getKeywords(allEvents));
         displayEvents(allEvents);
-        return; // zéro requête réseau
+        return; 
       }
     }
 
     const res = await fetch(API_URL);
-    if (!res.ok) throw new Error(`Erreur HTTP : ${res.status}`);
+    if (!res.ok) throw new Error(`HTTP error: ${res.status}`);
     const data = await res.json();
 
-    // Stocker en cache
+    
     sessionStorage.setItem(CACHE_KEY, JSON.stringify({
       data: data.events,
       timestamp: Date.now()
@@ -35,8 +34,8 @@ async function fetchEvents() {
     displayEvents(allEvents);
 
   } catch (err) {
-    console.error("Erreur chargement événements :", err);
-    // Bouton retry pour éviter un rechargement complet de page
+    console.error("Error loading events:", err);
+    // Retry button to avoid a full page reload
     container.innerHTML = `
       <div style="grid-column:1/-1;text-align:center;padding:2rem">
         <p style="color:#666;margin-bottom:1rem">Impossible de charger les événements.</p>
@@ -56,18 +55,18 @@ function getKeywords(events) {
 }
 
 function renderFilters(keywords) {
-  const filterContainer = document.getElementById("filtres");
+  const filterContainer = document.getElementById("filters");
   filterContainer.innerHTML = "";
 
   keywords.forEach(word => {
     const btn = document.createElement("button");
-    btn.className = "filtres__btn";
+    btn.className = "filters__btn";
     btn.textContent = word;
     btn.setAttribute("aria-pressed", word === "Tous" ? "true" : "false");
     if (word === "Tous") btn.classList.add("is-active");
 
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".filtres__btn").forEach(b => {
+      document.querySelectorAll(".filters__btn").forEach(b => {
         b.classList.remove("is-active");
         b.setAttribute("aria-pressed", "false");
       });
@@ -108,7 +107,7 @@ function displayEvents(events) {
     const imageUrl  = event.image ? event.image.base + event.image.filename : null;
 
 
-    // Thumbnail pour mobile 
+    
     const thumbInfo = event.image?.variants?.find(v => v.type === "thumbnail");
     const mobileUrl = thumbInfo ? event.image.base + thumbInfo.filename : imageUrl;
 

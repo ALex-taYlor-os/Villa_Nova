@@ -6,12 +6,15 @@
     <title>Contact & Support — VillaNova</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="preload" href="css/style.css" as="style" onload="this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="css/style.css"></noscript>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>">
     <meta name="description" content="Contactez l'équipe support de Villa Nova — signalez un problème ou posez une question.">
   </head>
+
+
+  
   <body class="app">
 
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
@@ -28,10 +31,10 @@
 
     <main class="main main--centered" id="main-content">
 
-      <!-- Coordonnées rapides -->
-      <section class="section-page" id="coordonnees" aria-labelledby="coordonnees-titre">
-        <h2 class="section-page__titre" id="coordonnees-titre">Nous joindre directement</h2>
-        <p class="section-page__texte">
+      
+      <section class="section-page" id="contact-info" aria-labelledby="contact-info-title">
+        <h2 class="section-page__title" id="contact-info-title">Nous joindre directement</h2>
+        <p class="section-page__text">
           Pour les demandes urgentes ou les partenariats, vous pouvez nous écrire ou appeler directement aux horaires ci-dessous.
         </p>
         <div class="contact-cards">
@@ -55,61 +58,60 @@
         </div>
       </section>
 
-      <!-- Formulaire -->
-      <section class="section-page" id="formulaire" aria-labelledby="formulaire-titre">
-        <h2 class="section-page__titre" id="formulaire-titre">Envoyer un message</h2>
-        <p class="section-page__texte">
+      <section class="section-page" id="contact-form-section" aria-labelledby="contact-form-section-title">
+        <h2 class="section-page__title" id="contact-form-section-title">Envoyer un message</h2>
+        <p class="section-page__text">
           Remplissez le formulaire ci-dessous. Les champs marqués d'un <abbr title="champ obligatoire">*</abbr> sont obligatoires.
         </p>
 
         <form class="form-contact" id="contact-form" novalidate aria-label="Formulaire de contact et de signalement">
 
-          <!-- Prénom / Nom -->
+       
           <div class="form-row">
             <div class="form-group">
-              <label for="prenom">Prénom <span class="form-required" aria-hidden="true">*</span></label>
-              <input type="text" id="prenom" name="prenom" class="form-control"
+              <label for="firstname">Prénom <span class="form-required" aria-hidden="true">*</span></label>
+              <input type="text" id="firstname" name="firstname" class="form-control"
                 placeholder="Marie" autocomplete="given-name" required minlength="2">
             </div>
             <div class="form-group">
-              <label for="nom">Nom <span class="form-required" aria-hidden="true">*</span></label>
-              <input type="text" id="nom" name="nom" class="form-control"
+              <label for="lastname">Nom <span class="form-required" aria-hidden="true">*</span></label>
+              <input type="text" id="lastname" name="lastname" class="form-control"
                 placeholder="Dupont" autocomplete="family-name" required minlength="2">
             </div>
           </div>
 
-          <!-- E-mail -->
+   
           <div class="form-group">
             <label for="email">Adresse e-mail <span class="form-required" aria-hidden="true">*</span></label>
             <input type="email" id="email" name="email" class="form-control"
               placeholder="marie.dupont@exemple.fr" autocomplete="email" required>
           </div>
 
-          <!-- Sujet -->
+   
           <div class="form-group">
-            <label for="sujet">Sujet <span class="form-required" aria-hidden="true">*</span></label>
-            <select id="sujet" name="sujet" class="form-control" required>
+            <label for="subject">Sujet <span class="form-required" aria-hidden="true">*</span></label>
+            <select id="subject" name="subject" class="form-control" required>
               <option value="" disabled selected>— Choisissez un sujet —</option>
               <optgroup label="Support technique">
                 <option value="bug">Signaler un bug ou une erreur sur le site</option>
-                <option value="affichage">Problème d'affichage ou de mise en page</option>
-                <option value="connexion">Problème de connexion / compte</option>
-                <option value="lenteur">Site lent ou indisponible</option>
+                <option value="display">Problème d'affichage ou de mise en page</option>
+                <option value="login">Problème de connexion / compte</option>
+                <option value="slowness">Site lent ou indisponible</option>
               </optgroup>
               <optgroup label="Événements">
-                <option value="info-event">Informations sur un événement</option>
-                <option value="annulation">Annulation ou modification d'un événement</option>
-                <option value="ajout-event">Proposer un événement</option>
+                <option value="event-info">Informations sur un événement</option>
+                <option value="cancellation">Annulation ou modification d'un événement</option>
+                <option value="add-event">Proposer un événement</option>
               </optgroup>
               <optgroup label="Général">
                 <option value="suggestion">Suggestion ou amélioration</option>
-                <option value="partenariat">Partenariat ou presse</option>
-                <option value="autre">Autre demande</option>
+                <option value="partnership">Partenariat ou presse</option>
+                <option value="other">Autre demande</option>
               </optgroup>
             </select>
           </div>
 
-          <!-- URL — visible uniquement pour les sujets techniques -->
+         
           <div class="form-group form-group--hidden" id="group-url" aria-hidden="true">
             <label for="url-page">Page concernée</label>
             <input type="url" id="url-page" name="url_page" class="form-control"
@@ -117,7 +119,7 @@
             <span class="form-hint">Copiez l'adresse exacte de la page où vous avez rencontré le problème.</span>
           </div>
 
-          <!-- Message -->
+
           <div class="form-group">
             <label for="message">Message <span class="form-required" aria-hidden="true">*</span></label>
             <textarea id="message" name="message" class="form-control form-control--textarea"
@@ -127,20 +129,20 @@
             <span class="form-counter" id="message-counter" aria-live="polite">0 / 2000</span>
           </div>
 
-          <!-- RGPD -->
+    
           <div class="form-check">
-            <input type="checkbox" id="rgpd" name="rgpd" required>
-            <label for="rgpd">
+            <input type="checkbox" id="gdpr" name="gdpr" required>
+            <label for="gdpr">
               J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la
               <a href="#">politique de confidentialité</a> de Villa Nova.
               <span class="form-required" aria-hidden="true">*</span>
             </label>
           </div>
 
-          <!-- Envoi -->
+          
           <div>
             <button type="submit" class="btn btn--submit" id="submit-btn">
-              <span aria-hidden="true">✉</span> Envoyer le message
+              <span aria-hidden="true"></span> Envoyer le message
             </button>
           </div>
 
@@ -156,7 +158,7 @@
         </form>
 
         <div class="callout">
-          <p class="callout__titre">Délai de réponse</p>
+          <p class="callout__title">Délai de réponse</p>
           <p>Les signalements techniques sont traités en priorité, généralement sous 24 heures. Les autres demandes reçoivent une réponse dans un délai de 2 jours ouvrés.</p>
         </div>
       </section>
@@ -169,80 +171,7 @@
 
     <script src="js/buttonmenu.js" async></script>
 
-    <script async >
-
-      /* ── Champ URL conditionnel ──────────────────────────────────── */
-      const sujetSelect = document.getElementById('sujet');
-      const groupUrl    = document.getElementById('group-url');
-      const urlInput    = document.getElementById('url-page');
-      const TECH        = ['bug', 'affichage', 'connexion', 'lenteur'];
-
-      sujetSelect.addEventListener('change', () => {
-        const isTech = TECH.includes(sujetSelect.value);
-        groupUrl.classList.toggle('form-group--hidden', !isTech);
-        groupUrl.setAttribute('aria-hidden', String(!isTech));
-        urlInput.required = isTech;
-      });
-
-      /* ── Compteur de caractères ─────────────────────────────────── */
-      const textarea = document.getElementById('message');
-      const counter  = document.getElementById('message-counter');
-
-      textarea.addEventListener('input', () => {
-        const len = textarea.value.length;
-        counter.textContent = `${len} / 2000`;
-        counter.classList.toggle('form-counter--warn', len >= 1600 && len < 2000);
-        counter.classList.toggle('form-counter--over', len >= 2000);
-      });
-
-      /* ── Soumission ─────────────────────────────────────────────── */
-      const form        = document.getElementById('contact-form');
-      const submitBtn   = document.getElementById('submit-btn');
-      const feedbackOk  = document.getElementById('feedback-success');
-      const feedbackErr = document.getElementById('feedback-error');
-      const errText     = document.getElementById('feedback-error-text');
-      const liveRegion  = document.getElementById('live-region');
-
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        feedbackOk.classList.remove('form-feedback--visible');
-        feedbackErr.classList.remove('form-feedback--visible');
-
-        if (!form.checkValidity()) {
-          const first = form.querySelector(':invalid');
-          if (first) first.focus();
-          errText.textContent = 'Veuillez remplir correctement tous les champs obligatoires.';
-          feedbackErr.classList.add('form-feedback--visible');
-          liveRegion.textContent = 'Erreur : veuillez vérifier le formulaire.';
-          return;
-        }
-
-        submitBtn.disabled    = true;
-        submitBtn.textContent = 'Envoi en cours…';
-
-        try {
-          /* ← Promise Fictive */
-          await new Promise(res => setTimeout(res, 1100));
-
-          form.reset();
-          counter.textContent = '0 / 2000';
-          counter.classList.remove('form-counter--warn', 'form-counter--over');
-          groupUrl.classList.add('form-group--hidden');
-
-          feedbackOk.classList.add('form-feedback--visible');
-          liveRegion.textContent = 'Votre message a bien été envoyé.';
-          feedbackOk.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-        } catch {
-          errText.textContent = 'Une erreur est survenue. Merci de réessayer ou de nous écrire directement.';
-          feedbackErr.classList.add('form-feedback--visible');
-          liveRegion.textContent = "Erreur lors de l'envoi. Veuillez réessayer.";
-        } finally {
-          submitBtn.disabled  = false;
-          submitBtn.innerHTML = '<span aria-hidden="true">✉</span> Envoyer le message';
-        }
-      });
-    </script>
+    
 
   </body>
 </html>

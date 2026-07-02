@@ -4,17 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nos quartiers — VillaNova</title>
-    <!-- Préchargement DNS pour les polices -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Éco-conception : seulement les graisses utilisées (600,700) -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
-    <!-- Préchargement du CSS pour éviter le blocage du rendu -->
     <link rel="preload" href="css/style.css" as="style" onload="this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="css/style.css"></noscript>
-    <!-- Favicon pour éviter la requête 404 automatique -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>">
-    <!-- Meta description pour le SEO -->
+   
+   
     <meta name="description" content="Découvrez les quartiers de Villa Nova, leur histoire et leurs lieux remarquables.">
   </head>
   <body class="app">
@@ -32,24 +28,22 @@
     </div>
 
     <main class="main" id="main-content">
-      <section class="quartiers" aria-label="Liste des quartiers de Villa Nova">
+      <section class="tiles-scroll" aria-label="Liste des quartiers de Villa Nova">
 
-        <article class="quartier-card">
+        <article class="tile tile--with-image">
           <img
-            class="quartier-card__image"
+            class="tile__image"
             src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=80"
             alt="Ruelles colorées et bateaux du Vieux Bassin"
-            width="230"
-            height="280"
+            width="800"
+            height="200"
             loading="eager"
           >
-          <div class="quartier-card__body">
-            <span class="quartier-card__eyebrow">Quartier historique</span>
-            <h2 class="quartier-card__titre">Le Vieux Bassin</h2>
-            <p class="quartier-card__texte">
-              Berceau de Villa Nova, ce quartier portuaire conserve ses ruelles pavées et ses façades ocre serrées les unes contre les autres.
-            </p>
-            <ul class="quartier-card__points">
+          <div class="tile__body">
+            <span class="tile__eyebrow">Quartier historique</span>
+            <h3>Le Vieux Bassin</h3>
+            <p>Berceau de Villa Nova, ce quartier portuaire conserve ses ruelles pavées et ses façades ocre serrées les unes contre les autres.</p>
+            <ul class="tile__points">
               <li>Criée aux poissons encore active chaque matin sur le quai</li>
               <li>Chapelle des Pêcheurs, classée monument historique</li>
               <li>Marché aux puces du dimanche sur la place du Bassin</li>
@@ -57,22 +51,20 @@
           </div>
         </article>
 
-        <article class="quartier-card">
+        <article class="tile tile--with-image">
           <img
-            class="quartier-card__image"
+            class="tile__image"
             src="https://images.unsplash.com/photo-1493514789931-586cb221d7a7?auto=format&fit=crop&w=800&q=80"
             alt="Façades colorées et ateliers d'artistes du quartier des Tanneurs"
-            width="230"
-            height="280"
+            width="800"
+            height="200"
             loading="lazy"
           >
-          <div class="quartier-card__body">
-            <span class="quartier-card__eyebrow">Quartier créatif</span>
-            <h2 class="quartier-card__titre">Les Tanneurs</h2>
-            <p class="quartier-card__texte">
-              Ancien quartier des artisans du cuir, reconverti en repaire d'ateliers d'artistes et de petites galeries indépendantes.
-            </p>
-            <ul class="quartier-card__points">
+          <div class="tile__body">
+            <span class="tile__eyebrow">Quartier créatif</span>
+            <h3>Les Tanneurs</h3>
+            <p>Ancien quartier des artisans du cuir, reconverti en repaire d'ateliers d'artistes et de petites galeries indépendantes.</p>
+            <ul class="tile__points">
               <li>Une trentaine d'ateliers ouverts au public le premier samedi du mois</li>
               <li>Fresques murales renouvelées chaque printemps</li>
               <li>Friche culturelle de l'ancienne tannerie Augier</li>
@@ -80,22 +72,20 @@
           </div>
         </article>
 
-        <article class="quartier-card">
+        <article class="tile tile--with-image">
           <img
-            class="quartier-card__image"
+            class="tile__image"
             src="https://images.unsplash.com/photo-1473163928189-364b2c4e1135?auto=format&fit=crop&w=800&q=80"
             alt="Marché provençal sous les platanes de la place Centrale"
-            width="230"
-            height="280"
+            width="800"
+            height="200"
             loading="lazy"
           >
-          <div class="quartier-card__body">
-            <span class="quartier-card__eyebrow">Quartier vivant</span>
-            <h2 class="quartier-card__titre">La Place Centrale</h2>
-            <p class="quartier-card__texte">
-              Cœur battant de la ville, ombragé par ses platanes centenaires, où se croisent commerçants, étudiants et habitants du matin au soir.
-            </p>
-            <ul class="quartier-card__points">
+          <div class="tile__body">
+            <span class="tile__eyebrow">Quartier vivant</span>
+            <h3>La Place Centrale</h3>
+            <p>Cœur battant de la ville, ombragé par ses platanes centenaires, où se croisent commerçants, étudiants et habitants du matin au soir.</p>
+            <ul class="tile__points">
               <li>Marché provençal mardi, jeudi et samedi matin</li>
               <li>Kiosque à musique accueillant des concerts l'été</li>
               <li>Terrasses de café ouvertes jusque tard en saison</li>
@@ -103,22 +93,20 @@
           </div>
         </article>
 
-        <article class="quartier-card">
+        <article class="tile tile--with-image">
           <img
-            class="quartier-card__image"
+            class="tile__image"
             src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=800&q=80"
             alt="Vue sur la mer depuis les jardins en terrasses des Collines Vertes"
-            width="230"
-            height="280"
+            width="800"
+            height="200"
             loading="lazy"
           >
-          <div class="quartier-card__body">
-            <span class="quartier-card__eyebrow">Quartier nature</span>
-            <h2 class="quartier-card__titre">Les Collines Vertes</h2>
-            <p class="quartier-card__texte">
-              Sur les hauteurs de la ville, un quartier résidentiel aux jardins en terrasses offrant un panorama complet sur la baie.
-            </p>
-            <ul class="quartier-card__points">
+          <div class="tile__body">
+            <span class="tile__eyebrow">Quartier nature</span>
+            <h3>Les Collines Vertes</h3>
+            <p>Sur les hauteurs de la ville, un quartier résidentiel aux jardins en terrasses offrant un panorama complet sur la baie.</p>
+            <ul class="tile__points">
               <li>Jardin botanique méditerranéen ouvert toute l'année</li>
               <li>Sentier panoramique balisé de 3 km</li>
               <li>Belvédère du Calvaire, point de vue le plus haut de la ville</li>
@@ -126,22 +114,20 @@
           </div>
         </article>
 
-        <article class="quartier-card">
+        <article class="tile tile--with-image">
           <img
-            class="quartier-card__image"
+            class="tile__image"
             src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80"
             alt="Bâtiments modernes et passerelles du campus des Quais Neufs"
-            width="230"
-            height="280"
+            width="800"
+            height="200"
             loading="lazy"
           >
-          <div class="quartier-card__body">
-            <span class="quartier-card__eyebrow">Quartier étudiant</span>
-            <h2 class="quartier-card__titre">Les Quais Neufs</h2>
-            <p class="quartier-card__texte">
-              Quartier le plus récent de Villa Nova, sorti de terre autour du campus universitaire et de ses espaces partagés.
-            </p>
-            <ul class="quartier-card__points">
+          <div class="tile__body">
+            <span class="tile__eyebrow">Quartier étudiant</span>
+            <h3>Les Quais Neufs</h3>
+            <p>Quartier le plus récent de Villa Nova, sorti de terre autour du campus universitaire et de ses espaces partagés.</p>
+            <ul class="tile__points">
               <li>Campus universitaire et médiathèque ouverte jusqu'à minuit</li>
               <li>Skatepark et terrains de sport en accès libre</li>
               <li>Food-trucks et cantines associatives au bord de l'eau</li>
@@ -153,10 +139,10 @@
     </main>
 
     <footer class="footer">
-      <p>© 2026 — Programmation culturelle de Villa Nova</p>
+      <p >© 2026 — Programmation culturelle de Villa Nova</p>
     </footer>
 
-<script src="js/meteo.js" ></script>
+
     <script src="js/buttonmenu.js" async></script>
 
 

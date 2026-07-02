@@ -1,20 +1,20 @@
 const navbarHTML = `
 <nav class="navbar" aria-label="Navigation principale">
   <a href="index.html" class="navbar__logo" aria-label="VillaNova - Accueil">
-    <span class="navbar__logo-icone" aria-hidden="true">VN</span>
-    <span class="navbar__logo-nom">VillaNova</span>
+    <span class="navbar__logo-icon" aria-hidden="true">VN</span>
+    <span class="navbar__logo-name">VillaNova</span>
   </a>
   <button class="navbar__menu-btn" id="menu-btn" aria-controls="menu-dropdown" aria-expanded="false" aria-label="Ouvrir le menu">
-    <span class="navbar__menu-btn-barre" aria-hidden="true"></span>
-    <span class="navbar__menu-btn-barre" aria-hidden="true"></span>
-    <span class="navbar__menu-btn-barre" aria-hidden="true"></span>
+    <span class="navbar__menu-btn-bar" aria-hidden="true"></span>
+    <span class="navbar__menu-btn-bar" aria-hidden="true"></span>
+    <span class="navbar__menu-btn-bar" aria-hidden="true"></span>
   </button>
   <div class="navbar__dropdown" id="menu-dropdown">
     <ul class="navbar__dropdown-grid" role="list">
-      <li><a href="index.html"       class="navbar__dropdown-lien"> Événements </a></li>
-      <li><a href="mobilite.html"     class="navbar__dropdown-lien"> Mobilité </a></li>
-      <li><a href="quartiers.html"    class="navbar__dropdown-lien"> Nos quartiers </a></li>
-      <li><a href="contact.html"      class="navbar__dropdown-lien"> Contact </a></li>
+      <li><a href="index.html"       class="navbar__dropdown-link"> Événements </a></li>
+      <li><a href="mobilite.html"     class="navbar__dropdown-link"> Mobilité </a></li>
+      <li><a href="quartiers.html"    class="navbar__dropdown-link"> Nos quartiers </a></li>
+      <li><a href="contact.html"      class="navbar__dropdown-link"> Contact </a></li>
       
     </ul>
   </div>
@@ -23,15 +23,15 @@ const navbarHTML = `
 `;
 
 
-// Concernant la nav bar et son intégration
+
 document.getElementById("navbar-container").innerHTML = navbarHTML;
 
-// Initialiser le menu
+
 const menuBtn      = document.getElementById("menu-btn");
 const menuDropdown = document.getElementById("menu-dropdown");
 const menuOverlay  = document.getElementById("menu-overlay");
 
-function ouvrirMenu() {
+function openMenu() {
   menuDropdown.classList.add("is-open");
   menuBtn.setAttribute("aria-expanded", "true");
   menuBtn.setAttribute("aria-label", "Fermer le menu");
@@ -40,7 +40,7 @@ function ouvrirMenu() {
   menuDropdown.querySelector("a")?.focus();
 }
 
-function fermerMenu() {
+function closeMenu() {
   menuDropdown.classList.remove("is-open");
   menuBtn.setAttribute("aria-expanded", "false");
   menuBtn.setAttribute("aria-label", "Ouvrir le menu");
@@ -50,15 +50,15 @@ function fermerMenu() {
 }
 
 menuBtn.addEventListener("click", () => {
-  menuBtn.getAttribute("aria-expanded") === "true" ? fermerMenu() : ouvrirMenu();
+  menuBtn.getAttribute("aria-expanded") === "true" ? closeMenu() : openMenu();
 });
 
-menuOverlay.addEventListener("click", fermerMenu);
+menuOverlay.addEventListener("click", closeMenu);
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") fermerMenu();
+  if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") closeMenu();
 });
 
-menuDropdown.querySelectorAll(".navbar__dropdown-lien").forEach(lien => {
-  lien.addEventListener("click", () => fermerMenu());
+menuDropdown.querySelectorAll(".navbar__dropdown-link").forEach(link => {
+  link.addEventListener("click", () => closeMenu());
 });
